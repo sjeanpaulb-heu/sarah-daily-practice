@@ -184,7 +184,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color
    In every multiple-choice question the FIRST option is the correct one.
    The page mixes the options on screen.
    ===================================================================== */
-const DATA = {
+const DATA ={
  "storageKey": "fb_sarah_daily_v1",
  "email": "stephen.b.lecercledeslangues@gmail.com",
  "profile": {
@@ -192,7 +192,7 @@ const DATA = {
   "level": "A2 vers B1",
   "goal": "English for your new job: finance director in an international group from 15 February, with a French manager and a German finance manager.",
   "now": "Present simple and fixed plans, past simple and present perfect, prepositions of time, polite requests on the phone and in meetings.",
-  "weak": "Present perfect vs past simple (I've never been), fixed plans with will, prepositions (at the office, at midnight, at a match), verbs with their preposition (explain to, remind of), false friends (college, athletics, notation, a leap).",
+  "weak": "Present perfect vs past simple (I've never been), fixed plans with will, prepositions (at the office, at midnight, at a match), verbs with their preposition (explain to, remind of), false friends (college, athletics, notation, a leap). used to / would for past habits (used to + base verb; never would with a state).",
   "goalFr": "Votre objectif : l'anglais de votre nouveau poste, directrice financière dans un groupe international à partir du 15 février, avec un responsable français et un responsable finance allemand. Aujourd'hui : le présent simple et les plans fixes, le passé simple et le present perfect, les prépositions de temps, les demandes polies au téléphone et en réunion. Points faibles : present perfect et passé simple, les plans fixes avec will, les prépositions, les verbes avec leur préposition, les faux amis.",
   "method": [
    "Essential phrases",
@@ -2188,8 +2188,8 @@ const DATA = {
    "title": "Your background: school, studies, asking again",
    "tense": "Past simple · asking to explain",
    "why": "In an interview, or with new colleagues, people ask about your studies and your path, and in every English meeting you will need to ask someone to explain again. This A2 class recording gives you both. The mistakes are yours: college, athleticism, notation.",
-   "explain": "Past simple for your school years: I studied, I passed, I didn't like. To check: Sorry, I don't understand. Can you explain? What does ... mean? I don't get it.",
-   "frTask": "Règle : passé simple pour vos études ; demander une explication (Can you explain? What does ... mean?). Tâche : racontez votre parcours scolaire en quatre phrases, puis demandez une explication.",
+   "explain": "Past simple for your school years: I studied, I passed, I didn't like. For a habit in the past, use used to + base verb: I used to work in a small team. Would also works for repeated actions (I would spend every summer there), but not for states: say I used to have a small office, never I would have. To check: Sorry, I don't understand. Can you explain? What does ... mean? I don't get it.",
+   "frTask": "Règle : passé simple pour vos études ; used to + verbe pour une habitude passée (I used to work...), would pour les actions répétées mais pas pour les états. Tâche : racontez votre parcours scolaire en quatre phrases, ajoutez une habitude passée avec used to, puis demandez une explication.",
    "phrases": [
     [
      "I studied German at school. It was my first foreign language.",
@@ -2214,6 +2214,14 @@ const DATA = {
     [
      "What does that word mean?",
      "Que veut dire ce mot ?"
+    ],
+    [
+     "I used to work in a small finance team.",
+     "Je travaillais dans une petite équipe finance."
+    ],
+    [
+     "I would spend every summer at my grandparents'.",
+     "Je passais chaque été chez mes grands-parents."
     ]
    ],
    "listening": {
@@ -2272,7 +2280,8 @@ const DATA = {
    "dictation": [
     "Sorry, I don't understand. Can you explain?",
     "I studied German at school.",
-    "I was top of my class."
+    "I was top of my class.",
+    "I used to work in a small finance team."
    ],
    "pairs": [
     [
@@ -2314,8 +2323,8 @@ const DATA = {
    ],
    "drill": {
     "title": "Past simple: the verbs you need for your story",
-    "intro": "Finished school years: past simple. Regular: I studied, I passed, I worked. Irregular: I went, I had, I was, I got. Negative: I didn't like.",
-    "fr": "Années scolaires terminées = passé simple. Réguliers : studied, passed. Irréguliers : went, had, was, got. Négation : didn't like.",
+    "intro": "Finished school years: past simple. Regular: I studied, I passed, I worked. Irregular: I went, I had, I was, I got. Negative: I didn't like. For a past habit: used to + base verb (I used to work). Would works for repeated past actions (we would stay there every summer), never for states.",
+    "fr": "Années scolaires terminées = passé simple. Réguliers : studied, passed. Irréguliers : went, had, was, got. Négation : didn't like. Habitude passée : used to + verbe (I used to work). Action répétée : would. Jamais would avec un état.",
     "items": [
      {
       "q": "I ___ German at school.",
@@ -2352,20 +2361,49 @@ const DATA = {
        "wasn't"
       ],
       "proof": "Past negative: didn't like."
+     },
+     {
+      "q": "I ___ work in a small team, but now I manage one.",
+      "options": [
+       "used to",
+       "use to",
+       "am used to"
+      ],
+      "proof": "A past habit that has stopped: used to + base verb."
+     },
+     {
+      "q": "Every summer, we ___ stay at my grandparents' for three weeks.",
+      "options": [
+       "would",
+       "will",
+       "are"
+      ],
+      "proof": "A repeated action in the past: would is possible here."
+     },
+     {
+      "q": "I ___ have a small office, but now I have a team of twelve.",
+      "options": [
+       "used to",
+       "would",
+       "will"
+      ],
+      "proof": "With a state (have), use used to, not would."
      }
     ]
    },
    "speaking": {
-    "task": "Tell your school story in four sentences: the languages, the subject you liked, the sport you hated, one result you are proud of. Then ask one question, as if you were in a meeting.",
-    "model": "I studied German at school, and it was my first foreign language. I liked grammar; it was like a puzzle. At middle school I didn't like sport at all, but I passed the swimming test for my bac with a good mark. Sorry, I don't understand that last point. Can you explain?",
+    "task": "Tell your school story in four sentences: the languages, the subject you liked, the sport you hated, one result you are proud of. Then ask one question, as if you were in a meeting. Then answer an interview question: \"Tell me about your background.\" Use used to once and would once.",
+    "model": "I studied German at school, and it was my first foreign language. I liked grammar; it was like a puzzle. At middle school I didn't like sport at all, but I passed the swimming test for my bac with a good mark. Sorry, I don't understand that last point. Can you explain? I used to work in a small finance team, and I would spend part of every month closing the accounts on my own. Now I want to do the same job in English.",
     "checks": [
      "I said middle school, not college.",
      "I said athletics, not athleticism.",
-     "I said a good mark, not a good notation."
+     "I said a good mark, not a good notation.",
+     "I said I used to work, not I use to work.",
+     "I did not use would with a state: I used to have, not I would have."
     ],
     "stretch": "Tell the same story in 30 seconds, for an interview, and finish with what it says about you today."
    },
-   "homework": "Section 1 again. Say the six phrases aloud, and the two questions for asking to explain. 3 minutes."
+   "homework": "Section 1 again. Say the eight phrases aloud, then the three questions for asking to explain. Then say your used to / would sentences once more without reading. 4 minutes."
   },
   {
    "n": 12,
