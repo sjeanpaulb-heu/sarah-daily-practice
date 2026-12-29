@@ -144,6 +144,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color
 .brand span:first-child{color:var(--hib);font-weight:600}
 .ticket .stub{background:linear-gradient(180deg,#1b3d6b,#0f2440)}
 .tile .n{font-family:var(--display)}
+.why{margin:6px 0 0;font-size:.92rem;line-height:1.35;color:var(--ink2,#55656f)}
 </style>
 </head>
 <body id="artifacts-component-root-html">
@@ -2730,14 +2731,14 @@ const DATA ={
     /* 6 my mistakes (+ extra drill, + tense drill) */
     var items = d.mistakes.map(function (x, n) { var b = DATA.mistakes[x.m] || {}; return { id: "M" + n, m: x.m, wrong: x.wrong || b.wrong, right: x.right || b.right }; });
     (w.x || []).forEach(function (m, n) { var b = DATA.mistakes[m]; if (b) items.push({ id: "X" + n, m: m, wrong: b.wrong, right: b.right, extra: true }); });
-    var b6 = "", f6 = '<p>' + DATA.fr.mistakes + '</p><ul>', seen = {};
+    var b6 = "", f6 = '<p>' + DATA.fr.mistakes + '</p>', seen = {};
     items.forEach(function (it) {
       var b = DATA.mistakes[it.m];
       Q[it.id] = { kind: "txt", rights: it.right, m: it.m, label: "Fix: " + it.wrong };
-      b6 += '<div class="fix' + (it.extra ? " extra" : "") + '">' + (it.extra ? '<p><span class="chip warn">Extra drill from last time</span></p>' : "") + '<p class="rule"><b>Rule:</b> ' + esc(b.rule) + '</p><p class="wrong"><span class="tag">Not correct</span>' + esc(it.wrong) + '</p>' + txt(i, it.id, "Write the correct sentence", it.right) + '</div>';
-      if (!seen[it.m]) { seen[it.m] = 1; f6 += '<li>' + esc(b.fr) + '</li>'; }
+      b6 += '<div class="fix' + (it.extra ? " extra" : "") + '">' + (it.extra ? '<p><span class="chip warn">Extra drill from last time</span></p>' : "") + '<p class="wrong"><span class="tag">Not correct</span>' + esc(it.wrong) + '</p>' + txt(i, it.id, "Write the correct sentence", it.right) + '<p class="why"><b>Why:</b> ' + esc(b.rule) + '</p>' + (b.fr ? '<p class="why" lang="fr">' + esc(b.fr) + '</p>' : "") + '</div>';
+      if (!seen[it.m]) { seen[it.m] = 1; }
     });
-    f6 += '</ul>';
+    f6 = f6.replace(/<ul>$/,'');
     if (d.drill) {
       d.drill.items.forEach(function (it, n) { Q["T" + n] = { kind: "mcq", item: it, label: "Drill" }; });
       b6 += '<div class="drill"><h4>' + esc(d.drill.title) + '</h4><p class="explain"><b>First, the rule.</b> ' + esc(d.drill.intro) + '</p>' + d.drill.items.map(function (it, n) { return mcq(i, "T" + n, it, d.n * 17 + n + 5); }).join("") + '</div>';
