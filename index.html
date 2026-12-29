@@ -145,6 +145,9 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color
 .ticket .stub{background:linear-gradient(180deg,#1b3d6b,#0f2440)}
 .tile .n{font-family:var(--display)}
 .why{margin:6px 0 0;font-size:.92rem;line-height:1.35;color:var(--ink2,#55656f)}
+.blocks,.use{margin:6px 0 0;font-size:.9rem;line-height:1.5;color:var(--ink2,#55656f)}
+.blocks a{color:inherit}
+.blocks a.on{font-weight:700;text-decoration:none}
 </style>
 </head>
 <body id="artifacts-component-root-html">
@@ -2686,8 +2689,10 @@ const DATA ={
   function section(i, num, min, body, fr) {
     var r = W(i).r[num];
     var actFr = (DATA.actions && DATA.actions.fr[num]) || "", actEn = (DATA.actions && DATA.actions.en[num]) || "";
+    var bar = [1,2,3,4,5,6,7].map(function (k) { return '<a href="#sec' + k + '"' + (k === num ? ' class="on" aria-current="step"' : '') + '>' + k + ' ' + esc(SECTION_NAMES[k]) + '</a>'; }).join('<span aria-hidden="true"> · </span>');
+    var tense = (D[i] && D[i].tense) ? D[i].tense : '';
     var rate = '<div class="rate" role="group" aria-label="How was section ' + num + '?"><span>How was it?</span>' + ["easy", "right", "hard"].map(function (v) { return '<button type="button" data-rate="' + v + '" data-sec="' + num + '" aria-pressed="' + (r === v ? "true" : "false") + '">' + (v === "easy" ? "Easy" : v === "right" ? "Right" : "Hard") + '</button>'; }).join("") + '</div>';
-    return '<section class="act" aria-labelledby="sec' + num + '"><div class="act-h"><span class="num" aria-hidden="true">' + num + '</span><h3 id="sec' + num + '">Section ' + num + ' · ' + SECTION_NAMES[num] + '</h3><span class="chip">' + min + ' min</span></div><p class="action"><span lang="fr"><b>Action :</b> ' + actFr + '</span><span class="small" lang="en">' + actEn + '</span></p>' + body + '<details class="fr"><summary>Aide en français</summary><div lang="fr">' + fr + '</div></details>' + rate + '</section>';
+    return '<section class="act" aria-labelledby="sec' + num + '"><div class="act-h"><span class="num" aria-hidden="true">' + num + '</span><h3 id="sec' + num + '">Section ' + num + ' · ' + SECTION_NAMES[num] + '</h3><span class="chip">' + min + ' min</span></div><p class="action"><span lang="fr"><b>Action :</b> ' + actFr + '</span><span class="small" lang="en">' + actEn + '</span></p><p class="blocks"><b>Blocks on this page:</b> ' + bar + '</p>' + (tense ? '<p class="use"><b>What to do, and with what:</b> ' + esc(tense) + '. Say the sentence aloud before you answer.</p>' : '') + body + '<details class="fr"><summary>Aide en français</summary><div lang="fr">' + fr + '</div></details>' + rate + '</section>';
   }
 
   /* ---------- one day ---------- */
