@@ -2770,7 +2770,7 @@ const DATA ={
   function mark(st) { return !st || st.first === undefined ? "[no answer]" : st.first ? "[right first time]" : st.ok ? "[right after a retry]" : "[not right yet]"; }
   function dayText(i, sum) {
     var d = D[i], w = W(i), L = [];
-    L.push("HAWA · DAILY PRACTICE · Fluency Blocks");
+    L.push("SARAH CUINIER · DAILY PRACTICE · Fluency Blocks");
     L.push("Day " + d.n + " · " + d.title + " · " + d.tense);
     L.push("Date: " + niceDate(todayISO()));
     if (sum) L.push("Result: " + sum.hard + " hard, " + sum.easy + " easy, " + sum.errors + " errors. Next step: " + DECISION[sum.decision] + ".");
@@ -2800,7 +2800,7 @@ const DATA ={
   }
   function allText() {
     var st = stats(), L = [];
-    L.push("HAWA · DAILY PRACTICE · ALL PROGRESS · Fluency Blocks");
+    L.push("SARAH CUINIER · DAILY PRACTICE · ALL PROGRESS · Fluency Blocks");
     L.push("Downloaded: " + niceDate(todayISO()) + " · page version " + DATA.version.number + " (" + DATA.version.date + ")");
     L.push("Days done: " + st.done + " of " + D.length + " · streak: " + st.streak + " day(s) · mistakes fixed: " + st.fixed + " of " + st.total);
     L.push(""); L.push("HISTORY");
